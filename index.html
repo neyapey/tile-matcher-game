@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mahjong Tile Matching Game</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a472a 0%, #2d5a3f 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #f0e6d2;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            margin-bottom: 10px;
+        }
+
+        .game-info {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 15px;
+            color: #f0e6d2;
+            font-size: 18px;
+        }
+
+        .game-container {
+            position: relative;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .layer-container {
+            position: relative;
+        }
+
+        .tile {
+            position: absolute;
+            width: 60px;
+            height: 80px;
+            cursor: pointer;
+            transition: transform 0.2s, filter 0.2s;
+            filter: drop-shadow(2px 2px 3px rgba(0,0,0,0.4));
+        }
+
+        .tile:hover {
+            transform: scale(1.05);
+            z-index: 1000 !important;
+        }
+
+        .tile.selected {
+            filter: drop-shadow(0 0 10px #ffd700);
+            transform: scale(1.1);
+        }
+
+        .tile.blocked {
+            filter: brightness(0.6) grayscale(0.3);
+            cursor: not-allowed;
+        }
+
+        .buffer-area {
+            margin-top: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            min-height: 100px;
+            min-width: 400px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .buffer-area h3 {
+            color: #f0e6d2;
+            width: 100%;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .controls {
+            margin-top: 20px;
+            display: flex;
+            gap: 15px;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .btn-new-game {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-new-game:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-hint {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .btn-hint:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(245, 87, 108, 0.4);
+        }
+
+        .message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 0, 0, 0.9);
+            color: #fff;
+            padding: 40px;
+            border-radius: 15px;
+            font-size: 24px;
+            text-align: center;
+            z-index: 10000;
+            display: none;
+        }
+
+        .message.show {
+            display: block;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translate(-50%, -50%) scale(0.9); }
+            to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        }
+
+        .stats {
+            color: #f0e6d2;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🀄 Mahjong Tile Matching</h1>
+    
+    <div class="game-info">
+        <div>Tiles Remaining: <span id="tiles-remaining">0</span></div>
+        <div>Pairs Matched: <span id="pairs-matched">0</span></div>
+    </div>
+
+    <div class="game-container">
+        <div id="game-board" class="layer-container"></div>
+    </div>
+
+    <div class="buffer-area">
+        <h3>Buffer (Selected Tiles)</h3>
+        <div id="buffer"></div>
+    </div>
+
+    <div class="controls">
+        <button class="btn-new-game" onclick="game.init()">New Game</button>
+        <button class="btn-hint" onclick="game.showHint()">Hint</button>
+    </div>
+
+    <div class="stats">
+        Layers: <span id="layer-count">0</span> | 
+        Total Tiles: <span id="total-tiles">0</span>
+    </div>
+
+    <div id="message" class="message"></div>
+
+    <script src="game.js"></script>
+</body>
+</html>
